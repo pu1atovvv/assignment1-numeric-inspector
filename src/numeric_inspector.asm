@@ -1,3 +1,5 @@
+; numeric_inspector.asm
+
 MULTIPLIER equ 3                
 
 section .data                  
@@ -42,5 +44,34 @@ main:
     mov [qword_copy],  rdx
     mov [first_copy],  rsi
     mov [second_copy], rdi
-    xor rax, rax
-    ret
+
+
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [add_result], rax
+
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [sub_result], rax
+
+    mov  rax, [first_number]
+    imul rax, [second_number]
+    mov  [mul_result], rax
+
+    mov rax, [first_number]            
+    xor rdx, rdx                       
+    mov rbx, [second_number]            
+    div rbx                             
+    mov [div_quotient],  rax
+    mov [div_remainder], rdx
+
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [signed_result], rax
+
+    mov  rax, [first_number]
+    imul rax, rax, MULTIPLIER
+    mov  [const_result], rax
+
+     xor rax, rax                      
+    ret                                
